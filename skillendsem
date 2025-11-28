@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Filter</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input {
+            width: 300px;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Live Search Filter - Student List</h2>
+
+    <!-- Search box -->
+    <input type="text" id="searchBox" placeholder="Search student..." onkeyup="searchStudent()">
+
+    <!-- Student List -->
+    <ul id="studentList">
+        <li>Rahul</li>
+        <li>Nidhi</li>
+        <li>Arjun</li>
+        <li>Priya</li>
+        <li>Mahesh</li>
+        <li>Sneha</li>
+        <li>Karthik</li>
+        <li>Anjali</li>
+    </ul>
+
+    <script>
+        function searchStudent() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let list = document.getElementById("studentList");
+            let students = list.getElementsByTagName("li");
+
+            for (let i = 0; i < students.length; i++) {
+                let name = students[i].textContent.toLowerCase();
+
+                if (name.includes(input)) {
+                    students[i].style.display = "";
+                } else {
+                    students[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
